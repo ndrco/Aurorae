@@ -1,0 +1,26 @@
+Description: v2: Visualize checked state
+Origin: upstream, https://invent.kde.org/plasma/aurorae/-/commit/955751185aa8d2f515c599c73d37c1cc47c398de
+Bug: https://bugs.kde.org/show_bug.cgi?id=516227
+Author: Vlad Zahorodnii <vlad.zahorodnii@kde.org>
+Forwarded: not-needed
+--- a/v2/decorationbutton.cpp
++++ b/v2/decorationbutton.cpp
+@@ -26,7 +26,9 @@ DecorationButton::States DecorationButton::states() const
+     if (isHovered() || isParentHovered()) {
+         states |= State::Hovered;
+     }
+-    if (isPressed()) {
++    // The maximize button uses a different svg for the maximized state. In hindsight, we need
++    // a "checked" prefix to represent toggled buttons such as "on all desktops", etc.
++    if (isPressed() || (isChecked() && type() != KDecoration3::DecorationButtonType::Maximize)) {
+         states |= State::Pressed;
+     }
+     if (!isEnabled()) {
+@@ -250,6 +252,7 @@ SvgDecorationButton::SvgDecorationButton(KDecoration3::DecorationButtonType type
+     connect(this, &KDecoration3::DecorationButton::pressedChanged, this, &SvgDecorationButton::updateFrame);
+     connect(this, &KDecoration3::DecorationButton::hoveredChanged, this, &SvgDecorationButton::updateFrame);
+     connect(this, &KDecoration3::DecorationButton::enabledChanged, this, &SvgDecorationButton::updateFrame);
++    connect(this, &KDecoration3::DecorationButton::checkedChanged, this, &SvgDecorationButton::updateFrame);
+     connect(this, &DecorationButton::parentHoveredChanged, this, &SvgDecorationButton::updateFrame);
+ }
+ 

@@ -1,0 +1,13 @@
+/build.*/
+/aurorae-*/
+/rollback/
+*.deb
+*.ddeb
+*.udeb
+*.dsc
+*.changes
+*.buildinfo
+*.orig.tar.*
+*.debian.tar.*
+*.log
+SHA256SUMS
